@@ -574,6 +574,46 @@ footer{margin-top:80px;border-top:3px solid var(--ink);padding:36px 0 40px;backg
   animation:fade-up .35s var(--ease-out) both;
 }
 
+/* ==========================================================================
+   POSTER SHOWCASE — group artwork + highlighted slogan
+   ========================================================================== */
+.poster-shell{
+  display:grid;grid-template-columns:1.05fr 0.95fr;gap:44px;align-items:center;
+}
+@media(max-width:900px){.poster-shell{grid-template-columns:1fr;gap:30px;}}
+.poster-frame{
+  position:relative;background:var(--card);border:1.5px solid var(--line-strong);
+  border-radius:var(--radius-lg);padding:14px;box-shadow:var(--shadow-card);
+  transition:transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
+}
+.poster-frame:hover{transform:translateY(-6px) rotate(-0.4deg);box-shadow:var(--shadow-card-hover);}
+.poster-frame img{
+  width:100%;border-radius:calc(var(--radius-lg) - 8px);display:block;
+}
+.poster-frame .poster-tag{
+  position:absolute;top:-12px;left:22px;
+  font-family:'JetBrains Mono';font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;
+  background:var(--ink);color:var(--paper);padding:6px 14px;border-radius:100px;
+}
+.poster-copy .slogan{
+  font-family:'Archivo Black',sans-serif;
+  font-size:clamp(1.5rem,3.4vw,2.2rem);
+  line-height:1.18;text-transform:uppercase;letter-spacing:-0.01em;
+  margin-bottom:20px;color:var(--ink);
+}
+.poster-copy .slogan .glow{
+  position:relative;display:inline-block;color:var(--ink);
+  background:linear-gradient(180deg, transparent 58%, var(--volt) 58%);
+  padding:0 4px;border-radius:4px;
+}
+.poster-copy p{color:var(--ink-dim);max-width:52ch;margin-bottom:10px;}
+.poster-credit{
+  margin-top:18px;display:inline-flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono';font-size:0.78rem;color:var(--ink-dim);
+  border-top:1px dashed var(--line-strong);padding-top:14px;
+}
+.poster-credit b{color:var(--ink);}
+
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
 }
@@ -595,6 +635,7 @@ footer{margin-top:80px;border-top:3px solid var(--ink);padding:36px 0 40px;backg
   <a href="#cost" data-label="Cost"></a>
   <a href="#breakdown" data-label="At Home"></a>
   <a href="#gallery" data-label="Gallery"></a>
+  <a href="#poster" data-label="Poster"></a>
   <a href="#watch" data-label="Videos"></a>
   <a href="#tips" data-label="Tips"></a>
   <a href="#safety" data-label="Safety"></a>
@@ -1011,11 +1052,33 @@ footer{margin-top:80px;border-top:3px solid var(--ink);padding:36px 0 40px;backg
     </div>
   </section>
 
+  <!-- ======================= 08b GROUP POSTER ======================= -->
+  <section id="poster">
+    <div class="sec-inner reveal">
+      <div class="node"></div>
+      <span class="kicker">09 — Group artwork</span>
+      <h2>Our poster</h2>
+      <p class="lead">A hand-drawn poster made for this report, built around the same idea we've been unpacking all along.</p>
+      <div class="poster-shell">
+        <div class="poster-frame">
+          <span class="poster-tag">Group 1 original art</span>
+          <img src="group1-poster.jpg" alt="Hand-drawn poster of Earth with a light bulb, plug, and outlet mascots surrounded by lightning bolts, reading the slogan Save Your Energy For Tomorrow" loading="lazy">
+        </div>
+        <div class="poster-copy">
+          <div class="slogan">Save your <span class="glow">energy</span> for <span class="glow">tomorrow</span></div>
+          <p>Our group drew this poster to sum up the whole report in one image: a plug, an outlet, and a light bulb looking after the planet, surrounded by the electricity that powers our daily lives.</p>
+          <p>The slogan is the message we want people to walk away with — every kilowatt-hour saved today is one kept in reserve for tomorrow.</p>
+          <div class="poster-credit">🖊️ Illustration by <b>Group 1</b> · President Roxas National High School</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ======================= 10 VIDEOS ======================= -->
   <section id="watch">
     <div class="sec-inner reveal">
       <div class="node"></div>
-      <span class="kicker">09 — Watch & learn</span>
+      <span class="kicker">10 — Watch & learn</span>
       <h2>See it explained</h2>
       <p class="lead">Two short videos: one on how energy sources work, and one on practical ways to save electricity at home.</p>
       <div class="video-grid stagger">
@@ -1039,19 +1102,20 @@ footer{margin-top:80px;border-top:3px solid var(--ink);padding:36px 0 40px;backg
   <section id="tips">
     <div class="sec-inner reveal">
       <div class="node"></div>
-      <span class="kicker">10 — What we can do</span>
+      <span class="kicker">11 — What we can do</span>
       <h2>How our group can help save electric energy</h2>
       <p class="lead">Simple habits any student, family, or classroom can start today.</p>
       <div class="tips-grid stagger">
         <div class="tip-card"><div class="tip-icon">🔌</div><h3>Unplug when idle</h3><p>Chargers and devices left plugged in still draw power. Switch off the strip at night.</p><span class="save">effort: low</span></div>
         <div class="tip-card"><div class="tip-icon">💡</div><h3>Switch to LEDs</h3><p>They use a fraction of the electricity older bulbs do and last far longer.</p><span class="save">effort: low</span></div>
         <div class="tip-card"><div class="tip-icon">🌤️</div><h3>Use natural light</h3><p>Open curtains during the day instead of relying on bulbs when it's already bright.</p><span class="save">effort: low</span></div>
-        <div class="tip-card"><div class="tip-icon">🌡️</div><h3>Adjust the thermostat</h3><p>A couple of degrees warmer or cooler is barely noticeable but adds up over time.</p><span class="save">effort: low</span></div>
-        <div class="tip-card"><div class="tip-icon">🧺</div><h3>Wash on cold</h3><p>Most laundry energy goes into heating water — cold cycles cut that significantly.</p><span class="save">effort: low</span></div>
+        <div class="tip-card"><div class="tip-icon">🌡️</div><h3>Reduce Screen Time</h3><p>Turn off computers, TVs, and gadgets when they are not being used.</p><span class="save">effort: low</span></div>
+        <div class="tip-card"><div class="tip-icon">🧺</div><h3>Limit Air Conditioner Use</h3><p>Set the temperature properly and turn it off when leaving the room.</p><span class="save">effort: low</span></div>
         <div class="tip-card"><div class="tip-icon">📢</div><h3>Report the waste</h3><p>Flag flickering lights, fans left on in empty rooms, or devices charging overnight.</p><span class="save">effort: low</span></div>
-        <div class="tip-card"><div class="tip-icon">🕹️</div><h3>Use timers</h3><p>Smart plugs and timers shift usage away from peak hours automatically.</p><span class="save">effort: medium</span></div>
+        <div class="tip-card"><div class="tip-icon">🕹️</div><h3>Spread Energy Saving Habits</h3><p>Encourage family, friends, and classmates to conserve electricity.</p><span class="save">effort: medium</span></div>
         <div class="tip-card"><div class="tip-icon">🧊</div><h3>Maintain appliances</h3><p>Clean refrigerator coils and clear air filters keep devices running efficiently.</p><span class="save">effort: medium</span></div>
         <div class="tip-card"><div class="tip-icon">☀️</div><h3>Consider solar</h3><p>Where it's viable, rooftop solar offsets grid electricity directly over the long run.</p><span class="save">effort: high</span></div>
+        <div class="tip-card"><div class="tip-icon">🧥</div><h3>Dry Clothes Naturally</h3><p>Use sunlight and air to dry clothes instead of electric dryers.</p><span class="save">effort: high</span></div>
       </div>
     </div>
   </section>
@@ -1060,7 +1124,7 @@ footer{margin-top:80px;border-top:3px solid var(--ink);padding:36px 0 40px;backg
   <section id="safety">
     <div class="sec-inner reveal">
       <div class="node"></div>
-      <span class="kicker">11 — Staying safe</span>
+      <span class="kicker">12 — Staying safe</span>
       <h2>Electric safety at home and school</h2>
       <p class="lead">Saving electricity matters, but using it safely matters more. These are the basics every student and household should know.</p>
       <div class="info-grid stagger">
@@ -1102,7 +1166,7 @@ footer{margin-top:80px;border-top:3px solid var(--ink);padding:36px 0 40px;backg
   <section id="local">
     <div class="sec-inner reveal">
       <div class="node"></div>
-      <span class="kicker">12 — Closer to home</span>
+      <span class="kicker">13 — Closer to home</span>
       <h2>Electricity in the Philippines</h2>
       <p class="lead">Every appliance in this report eventually plugs into a real national grid. Here's roughly what powers it as of the Department of Energy's most recent figures.</p>
       <div class="ph-wrap">
@@ -1126,7 +1190,7 @@ footer{margin-top:80px;border-top:3px solid var(--ink);padding:36px 0 40px;backg
   <section id="impact">
     <div class="sec-inner reveal">
       <div class="node"></div>
-      <span class="kicker">13 — Environmental impact</span>
+      <span class="kicker">14 — Environmental impact</span>
       <h2>Electric energy and the environment</h2>
       <p class="lead">Most of the world's electricity still comes from burning fossil fuels, so how much we use — and how it's generated — has a direct environmental cost.</p>
       <div class="info-grid stagger">
@@ -1159,7 +1223,7 @@ footer{margin-top:80px;border-top:3px solid var(--ink);padding:36px 0 40px;backg
   <section id="faq">
     <div class="sec-inner reveal">
       <div class="node"></div>
-      <span class="kicker">14 — Common questions</span>
+      <span class="kicker">15 — Common questions</span>
       <h2>Frequently asked questions</h2>
       <p class="lead">A few things people usually ask once they've read through the report.</p>
       <div class="faq-list stagger">
@@ -1195,7 +1259,7 @@ footer{margin-top:80px;border-top:3px solid var(--ink);padding:36px 0 40px;backg
   <section id="quiz">
     <div class="sec-inner reveal" style="padding-right:0;">
       <div class="node"></div>
-      <span class="kicker">15 — Test yourself</span>
+      <span class="kicker">16 — Test yourself</span>
       <h2>10-question knowledge check</h2>
       <p class="lead">See how much of the report you've picked up. No pressure — you can retake it as many times as you like.</p>
 
